@@ -63,7 +63,7 @@ private:
 
     mutable bool exit_thread;
     Ref<Thread> audio_thread;
-    Ref<Mutex> audio_mutex;
+    Ref<CoreBind::Mutex> audio_mutex;
 
     Ref<Thread> rpc_thread;
     Ref<Thread> client_thread;
@@ -109,7 +109,7 @@ public:
     void control_change(int p_channel, int p_controller, int p_value);
     void pitch_bend(int p_channel, int p_value);
     void channel_pressure(int p_channel, int p_pressure);
-    void midi_poly_aftertouch(int p_channel, int p_note, int p_pressure);
+    void poly_aftertouch(int p_channel, int p_note, int p_pressure);
 
     float get_parameter_value(int p_index);
     void set_parameter_value(int p_index, float p_value);
@@ -124,7 +124,7 @@ public:
 
     int process_sample(AudioFrame *p_buffer, float p_rate, int p_frames);
 
-    void set_channel_sample(AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right);
+    void set_channel_sample(const AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right);
     int get_channel_sample(AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right);
 
     Error start();

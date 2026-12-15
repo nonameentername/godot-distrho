@@ -31,7 +31,6 @@
 #include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/classes/mutex.hpp>
-#include <godot_cpp/core/mutex_lock.hpp>
 #include <kj/string.h>
 #include <thread>
 #include <unistd.h>
@@ -272,7 +271,7 @@ void DistrhoPluginServer::rpc_thread_func() {
             case GetStateValueRequest::_capnpPrivate::typeId: {
                 handle_rpc_call<GetStateValueRequest, GetStateValueResponse>([this](auto &request, auto &response) {
                     String value = state_values[request.getKey().cStr()];
-                    response.setValue(std::string(value.ascii()));
+                    response.setValue(std::string(value.ascii().get_data()));
                     response.setResult(true);
                 });
                 break;
@@ -500,7 +499,7 @@ void DistrhoPluginServer::channel_pressure(int p_channel, int p_pressure) {
     midi_output_queue.push(event);
 }
 
-void DistrhoPluginServer::midi_poly_aftertouch(int p_channel, int p_note, int p_pressure) {
+void DistrhoPluginServer::poly_aftertouch(int p_channel, int p_note, int p_pressure) {
     MidiEvent event;
     event.size = 3;
     event.frame = get_frame_offset_for_event(Time::get_singleton()->get_ticks_usec());
@@ -588,7 +587,7 @@ int DistrhoPluginServer::process_sample(AudioFrame *p_buffer, float p_rate, int 
     return p_frames;
 }
 
-void DistrhoPluginServer::set_channel_sample(AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right) {
+void DistrhoPluginServer::set_channel_sample(const AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right) {
     bool has_left_channel = left >= 0 && left < output_channels.size();
     bool has_right_channel = right >= 0 && right < output_channels.size();
 
@@ -769,8 +768,8 @@ void DistrhoPluginServer::_bind_methods() {
     ClassDB::bind_method(D_METHOD("program_change", "channel", "program_number"), &DistrhoPluginServer::program_change);
     ClassDB::bind_method(D_METHOD("control_change", "channel", "controller", "value"),
                          &DistrhoPluginServer::control_change);
-    ClassDB::bind_method(D_METHOD("midi_poly_aftertouch", "channel", "note", "pressure"),
-                         &DistrhoPluginServer::midi_poly_aftertouch);
+    ClassDB::bind_method(D_METHOD("poly_aftertouch", "channel", "note", "pressure"),
+                         &DistrhoPluginServer::poly_aftertouch);
 
     ClassDB::bind_method(D_METHOD("get_parameter_value", "index"), &DistrhoPluginServer::get_parameter_value);
     ClassDB::bind_method(D_METHOD("set_parameter_value", "index", "value"), &DistrhoPluginServer::set_parameter_value);

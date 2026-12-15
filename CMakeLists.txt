@@ -144,8 +144,10 @@ set(GODOT_LIBRARIES_NAMES
   module_regex
   module_svg
   module_text_server_adv
+  module_texture_streaming
   module_tga
   module_theora
+  module_tilemap
   module_tinyexr
   module_upnp
   module_vhacd

@@ -1,7 +1,6 @@
 FROM ghcr.io/nonameentername/godot-osxcross AS base-image
 
-RUN apt update
-RUN apt install -y libboost-all-dev libssl-dev
+RUN apt update && apt install -y libboost-all-dev libssl-dev python3-zstandard
 RUN apt install -y libasound2-dev libcairo2-dev libdbus-1-dev libgl1-mesa-dev liblo-dev libpulse-dev libsdl2-dev libx11-dev libxcursor-dev libxext-dev libxrandr-dev xvfb
 RUN apt install -y wget
 

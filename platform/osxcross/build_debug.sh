@@ -51,7 +51,7 @@ $dir/scripts/lipo-dir.py  \
 # build godot-distrho (gdextension)
 
 cd $dir
-scons platform=macos target=template_debug dev_build=yes debug_symbols=yes osxcross_sdk=$OSXCROSS_TARGET 
+scons platform=macos target=template_debug dev_build=yes debug_symbols=yes osxcross_sdk=$OSXCROSS_TARGET api_version=4.8
 
 # build godot-distrho (distrho)
 

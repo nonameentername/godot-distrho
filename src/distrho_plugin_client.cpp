@@ -21,8 +21,8 @@ void DistrhoPluginClient::update_state_value(String p_key, String p_value) {
     bool result;
     capnp::FlatArrayMessageReader reader =
         rpc_call<UpdateStateValueRequest, UpdateStateValueResponse>(result, [p_key, p_value](auto &request) {
-            request.setKey(std::string(p_key.ascii()));
-            request.setValue(std::string(p_value.ascii()));
+            request.setKey(std::string(p_key.ascii().get_data()));
+            request.setValue(std::string(p_value.ascii().get_data()));
         });
 }
 

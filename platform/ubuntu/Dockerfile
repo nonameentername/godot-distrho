@@ -8,6 +8,7 @@ RUN apt install -y cmake
 RUN apt install -y git
 RUN apt install -y python3
 RUN apt install -y python3-pip
+RUN apt install -y python3-zstandard
 RUN apt install -y zip
 RUN apt install -y curl
 RUN apt install -y unzip
