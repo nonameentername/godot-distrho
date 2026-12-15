@@ -13,6 +13,7 @@ RUN chmod 777 /.config
 RUN mkdir /.cache 
 RUN chmod 777 /.cache
 
+RUN sed -i 's|18\.\* ) BRANCH=main;|18.* ) BRANCH=release/19.x;|' /osxcross/build_compiler_rt.sh
 RUN sed -i '/for file in \$(ls build_\$arch1\/lib\/darwin\/); do/a\        # Skip non-library files\n        case "$file" in\n          *.a|*.dylib) ;;\n          *) continue ;;\n        esac' /osxcross/build_compiler_rt.sh
 
 #TODO: move to base image
