@@ -141,7 +141,6 @@ set(GODOT_LIBRARIES_NAMES
   module_ogg
   module_openxr
   module_raycast
-  module_regex
   module_svg
   module_text_server_adv
   module_texture_streaming
