@@ -309,6 +309,7 @@ elseif (MINGW)
     setupapi
     ksuser
     uuid
+    mincore
     debug psapi
     #TODO: should be only for debug
     dbghelp
