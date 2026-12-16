@@ -331,7 +331,7 @@ jobs:
       - name: Install pluginval
         run: |
           curl -sSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -o pluginval.zip
-          unzip -o pluginval.zip
+          powershell -Command "Expand-Archive -Force pluginval.zip ."
           rm -f pluginval.zip
 
       - name: Verify LV2
