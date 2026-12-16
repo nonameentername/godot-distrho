@@ -18,7 +18,6 @@
 #include <capnp/serialize.h>
 #include <cstdlib>
 #include <godot_cpp/classes/mutex.hpp>
-#include <godot_cpp/core/mutex_lock.hpp>
 #include <kj/string.h>
 #include <unistd.h>
 

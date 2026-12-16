@@ -22,10 +22,7 @@ cmake -DCMAKE_BUILD_TYPE=Release \
 # build godot-distrho (gdextension)
 
 cd $dir
-scons platform=linux target=template_release
-
-#$dir/modules/godot/bin/godot.linuxbsd.editor.dev.x86_64 --headless --import || true
-#$dir/modules/godot/bin/godot.linuxbsd.editor.dev.x86_64 --headless --import || true
+scons platform=linux target=template_release api_version=4.8
 
 # build godot-distrho (distrho)
 

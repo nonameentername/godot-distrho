@@ -12,16 +12,13 @@ all: common ubuntu mingw osxcross
 
 #common
 
-common: capnproto schema godot
+common: capnproto schema
 
 capnproto:
 	$(MAKE) shell-ubuntu SHELL_COMMAND='./platform/ubuntu/build_capnproto.sh'
 
 schema:
 	$(MAKE) shell-ubuntu SHELL_COMMAND='./platform/ubuntu/build_schema.sh'
-
-godot:
-	$(MAKE) shell-ubuntu SHELL_COMMAND='./platform/ubuntu/build_godot.sh'
 
 format:
 	clang-format -i src/*.cpp src/*.h
@@ -64,7 +61,7 @@ vst3:
 #godot library
 
 dev-build:
-	$(MAKE) shell-ubuntu SHELL_COMMAND='scons platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes compiledb=true'
+	$(MAKE) shell-ubuntu SHELL_COMMAND='scons platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes compiledb=true api_version=4.8'
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Windows)

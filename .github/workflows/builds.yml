@@ -255,7 +255,7 @@ jobs:
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.7.0
+          version: 4.8.0
           use-dotnet: false
           include-templates: false
 
@@ -315,7 +315,7 @@ jobs:
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.7.0
+          version: 4.8.0
           use-dotnet: false
           include-templates: false
 
@@ -331,7 +331,7 @@ jobs:
       - name: Install pluginval
         run: |
           curl -sSL https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -o pluginval.zip
-          unzip -o pluginval.zip
+          powershell -Command "Expand-Archive -Force pluginval.zip ."
           rm -f pluginval.zip
 
       - name: Verify LV2
@@ -373,7 +373,7 @@ jobs:
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.7.0
+          version: 4.8.0
           use-dotnet: false
           include-templates: false
 

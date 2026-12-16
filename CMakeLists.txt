@@ -141,11 +141,12 @@ set(GODOT_LIBRARIES_NAMES
   module_ogg
   module_openxr
   module_raycast
-  module_regex
   module_svg
   module_text_server_adv
+  module_texture_streaming
   module_tga
   module_theora
+  module_tilemap
   module_tinyexr
   module_upnp
   module_vhacd
@@ -308,6 +309,7 @@ elseif (MINGW)
     setupapi
     ksuser
     uuid
+    mincore
     debug psapi
     #TODO: should be only for debug
     dbghelp

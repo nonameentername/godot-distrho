@@ -25,10 +25,7 @@ cmake -DCMAKE_BUILD_TYPE=Debug \
 # build godot-distrho (gdextension)
 
 cd $dir
-scons platform=linux target=template_debug dev_build=yes debug_symbols=yes #asan=true
-
-#$dir/modules/godot/bin/godot.linuxbsd.editor.dev.x86_64 --headless --import || true
-#$dir/modules/godot/bin/godot.linuxbsd.editor.dev.x86_64 --headless --import || true
+scons platform=linux target=template_debug dev_build=yes debug_symbols=yes api_version=4.8 #asan=true
 
 # build godot-distrho (distrho)
 
