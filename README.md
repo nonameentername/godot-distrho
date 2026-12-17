@@ -6,6 +6,11 @@ godot-distrho
 [![builds](https://github.com/nonameentername/godot-distrho/actions/workflows/builds.yml/badge.svg)](https://github.com/nonameentername/godot-distrho/actions/workflows/builds.yml)
 [![docker_builds](https://github.com/nonameentername/godot-distrho/actions/workflows/build_images.yml/badge.svg)](https://github.com/nonameentername/godot-distrho/actions/workflows/build_images.yml)
 
+> [!NOTE]
+> **This project has been superseded by [godot-csound-distrho](https://github.com/nonameentername/godot-csound-distrho) and [csound-distrho](https://github.com/nonameentername/csound-distrho).**
+> - Use **[godot-csound-distrho](https://github.com/nonameentername/godot-csound-distrho)** to build LV2 and VST3 Csound audio plugins with Godot Web UIs.
+> - Use **[csound-distrho](https://github.com/nonameentername/csound-distrho)** if you prefer building plugin UIs with plain HTML/CSS/JavaScript.
+
 Godot GDExtension library to allow building audio plugins in Godot.  Currently works with Godot v4.8 stable release.
 
 ## Projects using godot-distrho
